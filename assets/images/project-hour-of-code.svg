@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-labelledby="title desc">
+  <title id="title">Hour of Code  AP Computer Science A at Max College</title>
+  <desc id="desc">Editorial card for the SITE 1101 Hour of Code teaching project.</desc>
+  <rect width="1200" height="675" fill="#F4F0E6"/>
+  <rect x="48" y="48" width="1104" height="579" fill="none" stroke="#1C1915" stroke-width="2"/>
+  <line x1="48" y1="140" x2="1152" y2="140" stroke="#D9D1C3" stroke-width="1"/>
+  <text x="80" y="108" font-family="Georgia, serif" font-size="22" fill="#8A8478" letter-spacing="4">SITE 1101 · PROJECT 2</text>
+  <text x="80" y="280" font-family="Georgia, serif" font-size="56" fill="#1C1915">Hour of Code</text>
+  <text x="80" y="350" font-family="Georgia, serif" font-size="28" fill="#2F4A62">Teaching AP Computer Science A</text>
+  <text x="80" y="430" font-family="Georgia, serif" font-size="22" fill="#5E6B4A">Max College · Java · team instruction</text>
+  <rect x="80" y="500" width="72" height="72" fill="none" stroke="#C45C26" stroke-width="3"/>
+  <text x="116" y="548" font-family="Georgia, serif" font-size="22" fill="#C45C26" text-anchor="middle">VA</text>
+</svg>
