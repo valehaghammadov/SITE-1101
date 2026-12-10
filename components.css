@@ -379,3 +379,29 @@
 .project-card.independent-project-card {
   grid-template-columns: 1fr;
 }
+
+
+/* Video and image slides share the same project-media frame. */
+.carousel-stage {
+  width: 100%;
+  min-height: 14rem;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--paper-2);
+}
+.project-carousel .carousel-video {
+  display: block;
+  width: 100%;
+  min-height: 14rem;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #000;
+}
+.carousel-error {
+  padding: 2rem;
+  text-align: center;
+  color: var(--ink);
+}

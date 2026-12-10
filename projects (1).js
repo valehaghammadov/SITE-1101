@@ -1,7 +1,7 @@
 (function () {
   const data = window.SITE_DATA && window.SITE_DATA.projects;
   document.querySelectorAll("[data-carousel]").forEach(function (carousel) {
-    const image = carousel.querySelector(".carousel-image");
+    const stage = carousel.querySelector(".carousel-stage");
     const sources = Array.from(carousel.querySelectorAll(".carousel-sources [data-src]"));
     const count = carousel.querySelector(".carousel-count");
     const previous = carousel.querySelector(".carousel-prev");
@@ -10,10 +10,39 @@
 
     function show(nextIndex) {
       index = (nextIndex + sources.length) % sources.length;
-      image.src = sources[index].getAttribute("data-src");
-      image.alt = sources[index].getAttribute("data-alt") || "Project photograph";
+      const source = sources[index];
+      const src = source.getAttribute("data-src");
+      const alt = source.getAttribute("data-alt") || "Project media";
+      stage.replaceChildren();
+
+      if (source.getAttribute("data-type") === "video") {
+        const frame = document.createElement("iframe");
+        frame.className = "carousel-video";
+        frame.src = src;
+        frame.title = alt;
+        frame.loading = "lazy";
+        frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        frame.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.allowFullscreen = true;
+        stage.appendChild(frame);
+      } else {
+        const image = document.createElement("img");
+        image.className = "carousel-image";
+        image.src = src;
+        image.alt = alt;
+        image.loading = "lazy";
+        image.addEventListener("error", function () {
+          const message = document.createElement("p");
+          message.className = "carousel-error";
+          message.textContent = "Image unavailable. Please check that the assets/images folder has been uploaded to GitHub.";
+          stage.replaceChildren(message);
+        }, { once: true });
+        stage.appendChild(image);
+      }
       count.textContent = (index + 1) + " / " + sources.length;
     }
+
+    if (sources.length) show(0);
     previous.addEventListener("click", function () { show(index - 1); });
     next.addEventListener("click", function () { show(index + 1); });
   });
